@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://5hsg7u5vhlse"
+path="res://.godot/imported/grabbing.png-a65342d63e5a6a210e612f4ad8dc2ad2.image"
+
+[deps]
+
+source_file="res://game/assets/textures/client/cursor/grabbing.png"
+dest_files=["res://.godot/imported/grabbing.png-a65342d63e5a6a210e612f4ad8dc2ad2.image"]
+
+[params]
+

@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://bwyv2acd3jbys"]
+
+[ext_resource type="ArrayMesh" uid="uid://11a5y3ndevw7" path="res://game/assets/models/bodyparts/default/Head.tres" id="1_a202f"]
+[ext_resource type="Script" uid="uid://jrntwoeybrc7" path="res://scripts/Polytoria/CameraMovement.cs" id="1_jsk3o"]
+[ext_resource type="Texture2D" uid="uid://c6lk1t1q2gjef" path="res://game/assets/textures/client/character/DefaultFace.png" id="2_wc5p8"]
+[ext_resource type="ArrayMesh" uid="uid://bs6a3awbg4m5f" path="res://game/assets/models/bodyparts/default/Torso.tres" id="3_jsk3o"]
+[ext_resource type="ArrayMesh" uid="uid://b7mgp7tiwpohm" path="res://game/assets/models/bodyparts/default/LeftArm.tres" id="4_4arys"]
+[ext_resource type="ArrayMesh" uid="uid://barh46kp8omve" path="res://game/assets/models/bodyparts/default/LeftLeg.tres" id="5_6iypd"]
+[ext_resource type="ArrayMesh" uid="uid://bhr51pakl7scd" path="res://game/assets/models/bodyparts/default/RightArm.tres" id="6_tereu"]
+[ext_resource type="ArrayMesh" uid="uid://d0i6g8au05c1d" path="res://game/assets/models/bodyparts/default/RightLeg.tres" id="7_cdqbm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jsk3o"]
+shading_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.57700837, 0.5770084, 0.57700825, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4arys"]
+shading_mode = 2
+albedo_color = Color(0.7666199, 0.76661944, 0.76661956, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wc5p8"]
+transparency = 1
+albedo_texture = ExtResource("2_wc5p8")
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_s1m0w"]
+sky_top_color = Color(0.10643347, 0.43815166, 0.83632565, 1)
+
+[sub_resource type="Sky" id="Sky_dgsy0"]
+sky_material = SubResource("ProceduralSkyMaterial_s1m0w")
+
+[sub_resource type="Environment" id="Environment_wjauc"]
+background_mode = 2
+sky = SubResource("Sky_dgsy0")
+
+[node name="Node3D" type="Node3D" unique_id=1790018165]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=601890089 node_paths=PackedStringArray("self")]
+transform = Transform3D(1, 0, 0, 0, 0.961789, 0.27379173, 0, -0.27379173, 0.961789, 0, 11.302332, 9.541214)
+script = ExtResource("1_jsk3o")
+self = NodePath(".")
+
+[node name="Torso" type="MeshInstance3D" parent="." unique_id=1470756744]
+material_override = SubResource("StandardMaterial3D_jsk3o")
+mesh = ExtResource("3_jsk3o")
+
+[node name="LeftArm" type="MeshInstance3D" parent="." unique_id=970328149]
+material_override = SubResource("StandardMaterial3D_4arys")
+mesh = ExtResource("4_4arys")
+
+[node name="LeftLeg" type="MeshInstance3D" parent="." unique_id=2025445294]
+material_override = SubResource("StandardMaterial3D_4arys")
+mesh = ExtResource("5_6iypd")
+
+[node name="RightArm" type="MeshInstance3D" parent="." unique_id=275565426]
+material_override = SubResource("StandardMaterial3D_4arys")
+mesh = ExtResource("6_tereu")
+
+[node name="RightLeg" type="MeshInstance3D" parent="." unique_id=759608397]
+material_override = SubResource("StandardMaterial3D_4arys")
+mesh = ExtResource("7_cdqbm")
+
+[node name="Head" type="MeshInstance3D" parent="." unique_id=289465322]
+material_override = SubResource("StandardMaterial3D_wc5p8")
+material_overlay = SubResource("StandardMaterial3D_4arys")
+mesh = ExtResource("1_a202f")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1994764396]
+environment = SubResource("Environment_wjauc")

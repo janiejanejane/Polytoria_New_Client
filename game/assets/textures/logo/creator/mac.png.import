@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://daba3266bvixg"
+path="res://.godot/imported/mac.png-5a8c28f75f0ca090826635ab7f45068a.image"
+
+[deps]
+
+source_file="res://game/assets/textures/logo/creator/mac.png"
+dest_files=["res://.godot/imported/mac.png-5a8c28f75f0ca090826635ab7f45068a.image"]
+
+[params]
+
