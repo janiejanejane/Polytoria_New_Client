@@ -13,7 +13,6 @@ public partial class CameraMovement : Camera3D
 		if (eventt is InputEventMouseMotion motion)
 		{
 			Rotation = new Vector3(-motion.ScreenRelative.Y * mouseSensitivity, -motion.ScreenRelative.X * mouseSensitivity, 0);
-			
 		}
 	}
 	
@@ -44,6 +43,7 @@ public partial class CameraMovement : Camera3D
 		
 		Vector3 Movement = new Vector3(D_Down - A_Down, E_Down - Q_Down, S_Down - W_Down).Normalized();
 		self.GlobalRotation += Input.IsMouseButtonPressed(MouseButton.Right) ?  Rotation *  (float) delta  : Vector3.Zero;
+		self.GlobalRotation = self.GlobalRotation.Clamp(new Vector3(-1.3f, -3.15f, 0), new Vector3(1.3f, 3.15f, 0));
 		self.GlobalPosition += Movement.Rotated(Vector3.Up, rotY) * (float) delta * speed;
 		Rotation = Vector3.Zero;
 		// Position
