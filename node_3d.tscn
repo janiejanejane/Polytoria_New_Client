@@ -21,6 +21,8 @@ albedo_color = Color(0.7666199, 0.76661944, 0.76661956, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wc5p8"]
 transparency = 1
 albedo_texture = ExtResource("2_wc5p8")
+distance_fade_min_distance = 0.4
+distance_fade_max_distance = 2000.0
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_s1m0w"]
 sky_top_color = Color(0.10643347, 0.43815166, 0.83632565, 1)
@@ -32,12 +34,15 @@ sky_material = SubResource("ProceduralSkyMaterial_s1m0w")
 background_mode = 2
 sky = SubResource("Sky_dgsy0")
 
+[sub_resource type="BoxMesh" id="BoxMesh_wjauc"]
+
 [node name="Node3D" type="Node3D" unique_id=1790018165]
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=601890089 node_paths=PackedStringArray("self")]
-transform = Transform3D(1, 0, 0, 0, 0.961789, 0.27379173, 0, -0.27379173, 0.961789, 0, 11.302332, 9.541214)
+[node name="Camera3D" type="Camera3D" parent="." unique_id=601890089 node_paths=PackedStringArray("self", "PlayerHead")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 10.823627, -0.458786)
 script = ExtResource("1_jsk3o")
 self = NodePath(".")
+PlayerHead = NodePath("../Head")
 
 [node name="Torso" type="MeshInstance3D" parent="." unique_id=1470756744]
 material_override = SubResource("StandardMaterial3D_jsk3o")
@@ -66,3 +71,7 @@ mesh = ExtResource("1_a202f")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1994764396]
 environment = SubResource("Environment_wjauc")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=546825887]
+transform = Transform3D(100, 0, 0, 0, 10, 0, 0, 0, 100, -3, -13, 0)
+mesh = SubResource("BoxMesh_wjauc")
